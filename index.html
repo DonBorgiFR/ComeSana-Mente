@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity – Tu plan de comidas</title>
+    <meta name="description" content="Plan semanal de comidas saludables para dos. Lista de compra automática y sin improvisar cada día.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="topbar">
+            <a class="brand" href="#hero">
+                <span class="brand-mark">A</span>
+                <span class="brand-copy">
+                    <strong>Antigravity</strong>
+                    <small>Nutrition Lab</small>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Principal">
+                <a href="#planner">Plan</a>
+                <a href="#recipes">Recetas</a>
+                <a href="#shopping">Lista de compra</a>
+                <a href="#settings">Ajustes</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="hero" class="hero-grid section-frame">
+                <div class="hero-copy">
+                    <p class="eyebrow">Plan activo — <span id="active-week-label">Semana 1</span></p>
+                    <h1>Esta semana, sin improvisar.</h1>
+                    <p class="hero-text">
+                        Los dos sabéis en 10 segundos qué toca comer y qué necesitáis comprar.
+                        Sin inventar cada noche, sin repetir siempre lo mismo.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#planner">Ver la semana</a>
+                        <a class="button button-secondary" href="#shopping">Lista de compra</a>
+                    </div>
+                </div>
+
+                <aside class="hero-panel glass-card" id="today-card">
+                    <!-- Renderizado por JS -->
+                </aside>
+            </section>
+
+
+
+            <section id="recipes" class="section-frame">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Recetario</p>
+                        <h2>Las recetas detrás del plan</h2>
+                        <p class="section-intro">
+                            Simples, saciantes y pensadas para repetirse sin aburrirse.
+                        </p>
+                    </div>
+                    <div class="filters-block">
+                        <div class="filter-row" id="type-filters" aria-label="Filtrar por tipo de comida"></div>
+                    </div>
+                </div>
+
+                <div class="recipes-layout">
+                    <div class="recipes-grid" id="recipes-grid"></div>
+                    <aside class="recipe-spotlight glass-card" id="recipe-spotlight"></aside>
+                </div>
+            </section>
+
+            <section id="planner" class="section-frame">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Plan semanal</p>
+                        <h2>Qué coméis esta semana</h2>
+                        <p class="section-intro">
+                            Elige la semana y verás el plan día a día. Cuando lo tienes delante, decidir es fácil.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="week-tabs" id="week-tabs"></div>
+                <div class="week-summary glass-card" id="week-summary"></div>
+                <div class="days-grid" id="days-grid"></div>
+            </section>
+
+            <section id="shopping" class="section-frame">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Lista de compra</p>
+                        <h2>Lo que necesitáis esta semana</h2>
+                        <p class="section-intro">
+                            Generada automáticamente a partir del plan. Id marcando lo que ya tenéis en casa.
+                        </p>
+                    </div>
+                    <div class="shopping-controls">
+                        <div class="filter-row" id="shopping-week-tabs" aria-label="Semana a preparar"></div>
+                        <button type="button" class="filter-chip" id="clear-checked">Desmarcar todo</button>
+                    </div>
+                </div>
+
+                <div class="shopping-grid" id="shopping-grid"></div>
+            </section>
+
+            <section id="settings" class="section-frame preferences-layout">
+                <div>
+                    <p class="eyebrow">Ajustes</p>
+                    <h2>¿Cuál es vuestro objetivo?</h2>
+                    <p class="section-intro">
+                        Esto ajusta las sugerencias del plan. No es una dieta médica, es un punto de partida sensato.
+                    </p>
+
+                    <form class="preferences-form" id="preferences-form">
+                        <label>
+                            <span>Objetivo principal</span>
+                            <select name="goal">
+                                <option value="bajarPeso">Bajar de peso</option>
+                                <option value="comerSano">Comer sano y mantenerse</option>
+                                <option value="rendimiento">Más energía y rendimiento</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Personas en casa que siguen el plan</span>
+                            <select name="people">
+                                <option value="2">Dos personas</option>
+                                <option value="1">Una persona</option>
+                                <option value="4">Tres o cuatro personas</option>
+                            </select>
+                        </label>
+                    </form>
+
+                    <section class="engine-box" aria-label="Motor acotado de recetas">
+                        <div class="engine-head">
+                            <h3>Motor acotado</h3>
+                            <p class="section-intro compact">
+                                Seleccionáis lo que hay en casa y el sistema propone recetas sin combinaciones infinitas.
+                            </p>
+                        </div>
+
+                        <form class="engine-form" id="engine-form">
+                            <label>
+                                <span>Tiempo máximo por receta</span>
+                                <select name="maxMinutes">
+                                    <option value="20">20 min</option>
+                                    <option value="25">25 min</option>
+                                    <option value="30">30 min</option>
+                                    <option value="35" selected>35 min</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Mínimo de ingredientes disponibles</span>
+                                <select name="minPantryMatch">
+                                    <option value="0.25">25%</option>
+                                    <option value="0.35" selected>35%</option>
+                                    <option value="0.5">50%</option>
+                                    <option value="0.65">65%</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Máximo repetición por receta (semana)</span>
+                                <select name="maxRecipeRepeats">
+                                    <option value="1" selected>1</option>
+                                    <option value="2">2</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Máximo repetición proteína principal</span>
+                                <select name="maxProteinRepeats">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Opciones a evaluar por franja</span>
+                                <select name="optionsPerSlot">
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                </select>
+                            </label>
+                        </form>
+
+                        <div class="engine-actions">
+                            <button type="button" class="filter-chip" id="pantry-select-basics">Marcar básicos</button>
+                            <button type="button" class="filter-chip" id="pantry-clear">Vaciar despensa</button>
+                            <button type="button" class="button button-primary" id="run-today">Recetas para hoy</button>
+                            <button type="button" class="button button-secondary" id="run-week">Semana automática</button>
+                            <button type="button" class="filter-chip" id="pin-week">Fijar esta semana</button>
+                        </div>
+
+                        <div>
+                            <p class="panel-label">Despensa disponible</p>
+                            <div class="pantry-grid" id="pantry-grid"></div>
+                        </div>
+
+                        <div class="engine-results">
+                            <article class="glass-card engine-result" id="smart-today-results"></article>
+                            <article class="glass-card engine-result" id="smart-week-results"></article>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="preferences-output glass-card" id="preferences-output"></aside>
+            </section>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
